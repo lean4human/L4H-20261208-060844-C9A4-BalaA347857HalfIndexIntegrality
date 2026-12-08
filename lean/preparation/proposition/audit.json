@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 every ordinary factorial equals 1.",
+      "clause": "factorial-ratio",
+      "conclusion": "The exact coefficient lists and multiplication of the two quotients match the OEIS formula.",
+      "definitions": "The natural factorial of 6n is divided by the product of the factorials of 3n and 2n over the reals. The second quotient is the extension by Gamma.",
+      "dependencies": "OEIS A347857 %N and Lean Nat.factorial.",
+      "hypotheses": "The natural arguments are nonnegative. All factorial factors are positive.",
+      "nonvacuity": "The ordinary factorial denominator is strictly positive at every index.",
+      "quantifiers": "The displayed formula defines a(n) for every natural n.",
+      "scope_and_credit": "Bala gives A347857. Bober, Theorem 1.2 and Table 2 entry 5, gives the ratio under n=2m.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 both inputs are 1 and Gamma(1)=1. At n=1 the inputs are 5/2 and 7/2.",
+      "clause": "gamma-convention",
+      "conclusion": "The ratio uses real division by 2 inside both Gamma arguments.",
+      "definitions": "The real Gamma arguments are 1+3n/2 and 1+5n/2.",
+      "dependencies": "OEIS A347857 %C and Mathlib Real.Gamma.",
+      "hypotheses": "Both real inputs are positive.",
+      "nonvacuity": "The denominator Gamma value is positive for every n.",
+      "quantifiers": "The Gamma convention applies for every n, including each odd index.",
+      "scope_and_credit": "The Gamma convention appears in Bala’s entry at revision 2 and persists in internal snapshot 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero term admits witness 1.",
+      "clause": "all-index-integrality",
+      "conclusion": "The assertion covers all A347857 terms.",
+      "definitions": "The real cast of z equals a(n).",
+      "dependencies": "OEIS A347857 %C and %O. The fixed TrureTuring result has both parity branches and the reviewed adapter elaborates against the exact target.",
+      "hypotheses": "There is no extra hypothesis beyond the natural index domain.",
+      "nonvacuity": "Both branches occur, with a(1)=24 and a(0)=1.",
+      "quantifiers": "For every natural n there exists an integer z.",
+      "scope_and_credit": "Bala’s revision 4 states the conjecture. Blanco Gómez’s Corollary 1.5 and the zero evaluation give the written settlement. TrureTuring provides a separate formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7ff7bb9804b92eed24c2e43cf4472cafbf04c808c5a3bbb2aae207d3c9caac8",
+  "repository": "lean4human/L4H-20261208-060844-C9A4-BalaA347857HalfIndexIntegrality",
+  "reviewer_operation": "site-review-sDE0Q-skkoRHlp_5HCGMwAeNnpmom-Qs1ob5V0vaWds",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The formula, Gamma convention, starting index and conclusion in the frozen manuscript, bilingual publication request and exact Target.lean agree with OEIS A347857. The 2021-09-18 date identifies the sequence submission. The same author added the explicit conjecture on 2021-10-03 in revision 4. Bober, arXiv:0709.1977v1, Theorem 1.2 and Table 2 entry 5, covers n=2m. Blanco Gómez, DOI 10.5281/zenodo.23426707, Corollary 1.5 and Table 1, covers positive indices, and the zero value is 1. I independently compiled the frozen target and submitted adapter, verified definitional equality to the pinned Lean claim, and checked the axiom closure of the result. The two %F conjectures and the sibling ratios were checked as distinct claims.",
+  "source_digest": "9385d300ae6effc9f75095322f5b8e865403fb1f910f0c784e04d75be8f2ed71",
+  "target_id": "proposition"
+}
