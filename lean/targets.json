@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-060844-C9A4-BalaA347857HalfIndexIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define\n$$a(n)=\\frac{(6n)!}{(3n)!\\,(2n)!}\\,\\frac{\\Gamma(1+3n/2)}{\\Gamma(1+5n/2)}.$$\nProve that $a(n)$ is an integer for every $n\\ge 0$.",
+          "title": "Bala’s half-index factorial ratio integrality conjecture (OEIS A347857)",
+          "value": "The half-index substitution inserts an odd-index term between each pair of consecutive terms of the classical factorial ratio. Showing integrality requires controlling the factorial denominator together with the quotient of the half-integer Gamma values."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义\n$$a(n)=\\frac{(6n)!}{(3n)!\\,(2n)!}\\,\\frac{\\Gamma(1+3n/2)}{\\Gamma(1+5n/2)}.$$\n证明对所有 $n\\ge 0$，$a(n)$ 都是整数。",
+          "title": "Bala 的半下标阶乘比整数性猜想（OEIS A347857）",
+          "value": "半下标代换在原阶乘比数列每两个相邻项之间插入一个奇数下标项。要证明这些项的整数性，须同时处理整数阶乘的分母和两个半整数处伽马函数值的商。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A347857, internal entry. %N gives the ratio, %C gives the Gamma convention and states the integrality conjecture, %O gives the starting index, and %A credits Peter Bala on September 18, 2021.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the all-index integrality conjecture in OEIS A347857. At even indices it recovers A295435, the ordinary factorial ratio from V. I. Vasyunin’s list in Bober’s Table 2, entry 5. Roberto Blanco Gómez proves integrality at every positive index in Corollary 1.5 of his preprint dated October 16, 2026 (Zenodo DOI 10.5281/zenodo.23426707). At index zero, each factorial and Gamma value in the ratio equals 1. TrureTuring gives a separate Lean proof for every natural index at revision 6a75e45ffa17e072af804ba14016546336421869.",
+        "revision": "c8deafd9337553411c9f4264b0d77223d5c39eea",
+        "sha256": "9385d300ae6effc9f75095322f5b8e865403fb1f910f0c784e04d75be8f2ed71"
+      },
+      "state": "preparing",
+      "target_digest": "d127654394553d1914f5dac355cebf0a5efb59398d1b4ea10b84b472c7d74b9e"
+    }
+  }
 }
