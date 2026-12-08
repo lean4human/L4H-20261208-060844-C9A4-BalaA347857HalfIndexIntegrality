@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$a(n)=\\frac{(6n)!}{(3n)!\\,(2n)!}\\,\\frac{\\Gamma(1+3n/2)}{\\Gamma(1+5n/2)}.$$",
+      "id": "factorial-ratio",
+      "lean_fragment": "(Nat.factorial (6 * n) : ℝ) /\n    ((Nat.factorial (3 * n) : ℝ) * (Nat.factorial (2 * n) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x!=\\Gamma(1+x)$ for fractional arguments using the real Gamma function at positive real inputs.",
+      "id": "gamma-convention",
+      "lean_fragment": "Real.Gamma (1 + 3 * (n : ℝ) / 2) / Real.Gamma (1 + 5 * (n : ℝ) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)$ is an integer for every $n\\ge 0$.",
+      "id": "all-index-integrality",
+      "lean_fragment": "∀ n : ℕ, ∃ z : ℤ, (z : ℝ) = BalaA347857.term n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8deafd9337553411c9f4264b0d77223d5c39eea",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target spells out the OEIS ratio over the reals and expresses integrality by an integer witness for each natural index. A separate exact-target compilation verifies the proof from the pinned TrureTuring declaration.",
+      "credit": "Peter Bala submitted the sequence to OEIS on September 18, 2021, and explicitly added the integrality conjecture in revision 4 on October 3, 2021. V. I. Vasyunin’s ratio in Jonathan W. Bober’s classification gives the even terms. Roberto Blanco Gómez proves the assertion for positive indices in Corollary 1.5 of his October 2026 preprint, and direct evaluation gives a(0)=1.",
+      "motivation": "Replacing the index of the integral factorial ratio A295435 by its half inserts a Gamma-defined term between successive terms. Bala asks for integrality at every index.",
+      "statement": "For each nonnegative integer $n$, define\n$$a(n)=\\frac{(6n)!}{(3n)!\\,(2n)!}\\,\\frac{\\Gamma(1+3n/2)}{\\Gamma(1+5n/2)}.$$\nProve that $a(n)$ is an integer for every $n\\ge 0$.",
+      "title": "Bala’s half-index factorial ratio integrality conjecture (OEIS A347857)"
+    },
+    "zh": {
+      "contribution": "Lean 目标在实数域写出 OEIS 的比值，并为每个自然下标要求整数见证。独立编译在冻结目标上验证了来自 TrureTuring 固定声明的证明。",
+      "credit": "Peter Bala 于 2021 年 9 月 18 日提交该数列，并于 10 月 3 日在第 4 版明确写下整数性猜想。Jonathan W. Bober 分类表中 V. I. Vasyunin 的阶乘比对应偶数下标。Roberto Blanco Gómez 在 2026 年 10 月的预印本推论 1.5 证明了正下标的整数性，零下标直接代入得 1。",
+      "motivation": "将整数阶乘比 A295435 的下标减半，在原数列的相邻项之间插入由伽马函数定义的项。Bala 猜想每一项都是整数。",
+      "statement": "对每个非负整数 $n$，定义\n$$a(n)=\\frac{(6n)!}{(3n)!\\,(2n)!}\\,\\frac{\\Gamma(1+3n/2)}{\\Gamma(1+5n/2)}.$$\n证明对所有 $n\\ge 0$，$a(n)$ 都是整数。",
+      "title": "Bala 的半下标阶乘比整数性猜想（OEIS A347857）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-060844-C9A4-BalaA347857HalfIndexIntegrality",
+  "review_scope": {
+    "boundary_cases": "The index zero is included. All three ordinary factorials are 0!, both Gamma values are Gamma(1), and the ratio is 1. Odd and even positive indices both remain in the domain.",
+    "correspondence": {
+      "conclusion": "For each natural index there is an integer whose real cast equals the displayed value.",
+      "correspondence": "The two Gamma arguments cast n to the reals before division by 2. The three natural factorials are cast before real division. The existential integer witness gives the exact integrality assertion.",
+      "definitions": "The ordinary factorial arguments are 6n, 3n and 2n. The remaining ratio is Gamma(1+3n/2) divided by Gamma(1+5n/2), with both arguments evaluated over the reals.",
+      "hypotheses": "Every index is a nonnegative integer. No restriction on parity or size is imposed. Ordinary factorials and the denominator Gamma value are positive everywhere in this domain.",
+      "reviewer": "site-review-sDE0Q-skkoRHlp_5HCGMwAeNnpmom-Qs1ob5V0vaWds",
+      "scope": "This proposition covers the whole sequence. The A295435 result covers the even subsequence. The separate A347857 ordinary generating function and supercongruence conjectures have their own OEIS %F entries.",
+      "source_statement": "OEIS A347857 internal snapshot 16, fields %N and %C, gives the Gamma-extended factorial ratio and asserts integrality. The offset %O starts at zero. The history attributes the explicit conjecture to Peter Bala in revision 4."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.SpecialFunctions.Gamma.Basic. The independent proof build used Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, and the exact upstream modules at 6a75e45ffa17e072af804ba14016546336421869.",
+    "domains": "Natural indices and ordinary factorials, real Gamma values and quotients, integer witnesses.",
+    "nonvacuity": "The quotient is defined for all indices since each denominator factorial is positive and the denominator Gamma argument is at least 1.",
+    "preparer": "site-publication-c8deafd9337553411c9f4264b0d77223d5c39eea",
+    "reviewer": "site-review-sDE0Q-skkoRHlp_5HCGMwAeNnpmom-Qs1ob5V0vaWds",
+    "source_sha256": "9385d300ae6effc9f75095322f5b8e865403fb1f910f0c784e04d75be8f2ed71",
+    "target_digest": "d127654394553d1914f5dac355cebf0a5efb59398d1b4ea10b84b472c7d74b9e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A347857, internal entry. %N gives the ratio, %C gives the Gamma convention and states the integrality conjecture, %O gives the starting index, and %A credits Peter Bala on September 18, 2021.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the all-index integrality conjecture in OEIS A347857. At even indices it recovers A295435, the ordinary factorial ratio from V. I. Vasyunin’s list in Bober’s Table 2, entry 5. Roberto Blanco Gómez proves integrality at every positive index in Corollary 1.5 of his preprint dated October 16, 2026 (Zenodo DOI 10.5281/zenodo.23426707). At index zero, each factorial and Gamma value in the ratio equals 1. TrureTuring gives a separate Lean proof for every natural index at revision 6a75e45ffa17e072af804ba14016546336421869.",
+    "revision": "c8deafd9337553411c9f4264b0d77223d5c39eea",
+    "sha256": "9385d300ae6effc9f75095322f5b8e865403fb1f910f0c784e04d75be8f2ed71"
+  },
+  "source_digest": "9385d300ae6effc9f75095322f5b8e865403fb1f910f0c784e04d75be8f2ed71",
+  "sources": {
+    "README.md": {
+      "sha256": "9385d300ae6effc9f75095322f5b8e865403fb1f910f0c784e04d75be8f2ed71"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\n\n/-- The real-valued term at index `n` of OEIS A347857. -/\nnoncomputable def BalaA347857.term (n : ℕ) : ℝ :=\n  ((Nat.factorial (6 * n) : ℝ) /\n    ((Nat.factorial (3 * n) : ℝ) * (Nat.factorial (2 * n) : ℝ))) *\n  (Real.Gamma (1 + 3 * (n : ℝ) / 2) / Real.Gamma (1 + 5 * (n : ℝ) / 2))\n\n/-- Every term of A347857, starting at index zero, is an integer. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : ℤ, (z : ℝ) = BalaA347857.term n\n",
+    "state": "preparing",
+    "target_digest": "d127654394553d1914f5dac355cebf0a5efb59398d1b4ea10b84b472c7d74b9e"
+  },
+  "target_id": "proposition"
+}
