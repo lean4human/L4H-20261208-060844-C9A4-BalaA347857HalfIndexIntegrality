@@ -24,6 +24,30 @@
           "value": "半下标代换在原阶乘比数列每两个相邻项之间插入一个奇数下标项。要证明这些项的整数性，须同时处理整数阶乘的分母和两个半整数处伽马函数值的商。"
         }
       },
+      "review": {
+        "boundary_cases": "The index zero is included. All three ordinary factorials are 0!, both Gamma values are Gamma(1), and the ratio is 1. Odd and even positive indices both remain in the domain.",
+        "correspondence": {
+          "conclusion": "For each natural index there is an integer whose real cast equals the displayed value.",
+          "correspondence": "The two Gamma arguments cast n to the reals before division by 2. The three natural factorials are cast before real division. The existential integer witness gives the exact integrality assertion.",
+          "definitions": "The ordinary factorial arguments are 6n, 3n and 2n. The remaining ratio is Gamma(1+3n/2) divided by Gamma(1+5n/2), with both arguments evaluated over the reals.",
+          "hypotheses": "Every index is a nonnegative integer. No restriction on parity or size is imposed. Ordinary factorials and the denominator Gamma value are positive everywhere in this domain.",
+          "reviewer": "site-review-sDE0Q-skkoRHlp_5HCGMwAeNnpmom-Qs1ob5V0vaWds",
+          "scope": "This proposition covers the whole sequence. The A295435 result covers the even subsequence. The separate A347857 ordinary generating function and supercongruence conjectures have their own OEIS %F entries.",
+          "source_statement": "OEIS A347857 internal snapshot 16, fields %N and %C, gives the Gamma-extended factorial ratio and asserts integrality. The offset %O starts at zero. The history attributes the explicit conjecture to Peter Bala in revision 4."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.SpecialFunctions.Gamma.Basic. The independent proof build used Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, and the exact upstream modules at 6a75e45ffa17e072af804ba14016546336421869.",
+        "domains": "Natural indices and ordinary factorials, real Gamma values and quotients, integer witnesses.",
+        "evidence": {
+          "audit_sha256": "34e9dbf5d038bd287bced1d789ca30d1bde3d414d8f6fde9a9895c933aaca87c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c7ff7bb9804b92eed24c2e43cf4472cafbf04c808c5a3bbb2aae207d3c9caac8"
+        },
+        "nonvacuity": "The quotient is defined for all indices since each denominator factorial is positive and the denominator Gamma argument is at least 1.",
+        "preparer": "site-publication-c8deafd9337553411c9f4264b0d77223d5c39eea",
+        "reviewer": "site-review-sDE0Q-skkoRHlp_5HCGMwAeNnpmom-Qs1ob5V0vaWds",
+        "source_sha256": "9385d300ae6effc9f75095322f5b8e865403fb1f910f0c784e04d75be8f2ed71",
+        "target_digest": "d127654394553d1914f5dac355cebf0a5efb59398d1b4ea10b84b472c7d74b9e"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "c8deafd9337553411c9f4264b0d77223d5c39eea",
         "sha256": "9385d300ae6effc9f75095322f5b8e865403fb1f910f0c784e04d75be8f2ed71"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d127654394553d1914f5dac355cebf0a5efb59398d1b4ea10b84b472c7d74b9e"
     }
   }
